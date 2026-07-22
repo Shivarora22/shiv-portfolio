@@ -1,0 +1,207 @@
+/* ─── Shiv Arora portfolio — terminal / inference-session theme ─── */
+
+:root {
+  --bg: #0a0e14;
+  --bg-soft: #101623;
+  --border: #1e2a3d;
+  --text: #c9d4e3;
+  --dim: #5c6b82;
+  --accent: #4ade80;   /* terminal green */
+  --accent2: #60a5fa;  /* endpoint blue */
+  --amber: #fbbf24;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem;
+}
+
+section, footer { margin-top: 4.5rem; }
+
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.dim { color: var(--dim); }
+
+/* ── blinking caret for the typing effect ── */
+.caret { color: var(--accent); animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── hero ── */
+.boot-line { color: var(--accent); font-size: 0.85rem; }
+.boot-line.dim { color: var(--dim); }
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin: 1.2rem 0 0.4rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.role { color: var(--accent); }
+.tagline { margin-top: 1rem; max-width: 60ch; color: var(--text); }
+
+.links { margin-top: 1.4rem; display: flex; gap: 1.5rem; }
+.links a { border: 1px solid var(--border); padding: 0.3rem 0.9rem; border-radius: 6px; }
+.links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* ── endpoint header (the "API log line" above each section) ── */
+.endpoint {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+}
+.method { color: var(--amber); font-weight: 700; }
+.path { color: var(--accent2); font-weight: 700; font-size: 1.05rem; }
+.status { color: var(--accent); margin-left: auto; }
+.ms { color: var(--dim); }
+
+/* ── about ── */
+.bio { max-width: 70ch; margin-bottom: 0.9rem; }
+
+/* ── experience ── */
+.job { margin-bottom: 2.2rem; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+.job-head h3 { color: #fff; font-size: 1.1rem; }
+.period { color: var(--dim); font-size: 0.85rem; }
+.company { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.6rem; }
+.job ul { list-style: none; }
+.job li { padding-left: 1.2rem; position: relative; margin-bottom: 0.5rem; font-size: 0.92rem; }
+.job li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+/* ── project cards ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+.card {
+  display: block;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.card-name { color: #fff; font-weight: 700; }
+.card-status { color: var(--accent); font-size: 0.72rem; white-space: nowrap; }
+.card-desc { font-size: 0.85rem; color: var(--dim); margin: 0.6rem 0 0.9rem; }
+.card:hover .card-desc { color: var(--text); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* "in progress" placeholder card */
+.card.wip { border-style: dashed; }
+.card.wip .card-status { color: var(--amber); animation: blink 1.4s step-end infinite; }
+.card.wip:hover { border-color: var(--amber); }
+
+.tag {
+  font-size: 0.72rem;
+  color: var(--accent2);
+  background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+}
+
+/* ── skills ── */
+.skill-row { display: flex; gap: 1rem; margin-bottom: 0.8rem; align-items: baseline; }
+.skill-key { color: var(--amber); min-width: 110px; font-size: 0.85rem; }
+.skill-vals { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.edu { margin-top: 1.5rem; font-size: 0.85rem; }
+
+/* ── terminal ── */
+.terminal {
+  background: #06090f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: text;
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.9rem;
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot.red { background: #f87171; }
+.dot.yellow { background: #fbbf24; }
+.dot.green { background: #4ade80; }
+.terminal-title { color: var(--dim); font-size: 0.75rem; margin-left: 0.6rem; }
+
+.terminal-body { padding: 1rem 1.1rem; min-height: 220px; font-size: 0.87rem; }
+.prompt { color: var(--accent); margin-right: 0.5rem; }
+.term-cmd { color: #fff; }
+.term-out { color: var(--dim); white-space: pre-wrap; margin: 0.2rem 0 0.7rem; font-family: inherit; }
+
+.term-input-row { display: flex; align-items: center; }
+.term-input-row input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font: inherit;
+}
+.term-input-row input::placeholder { color: var(--dim); opacity: 0.6; }
+
+/* ── footer ── */
+.contact-big { font-size: 1.15rem; color: #fff; padding-bottom: 2rem; }
+
+/* ── boot loading screen ── */
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.boot-overlay.fading { opacity: 0; pointer-events: none; }
+.boot-lines { max-width: 720px; margin: 0 auto; width: 100%; }
+.boot-cmd { color: var(--accent); }
+.boot-log { color: var(--dim); font-size: 0.9rem; }
+.boot-skip {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+/* ── mobile ── */
+@media (max-width: 520px) {
+  .page { padding-top: 2.5rem; }
+  .grid { grid-template-columns: 1fr; }
+  .skill-row { flex-direction: column; gap: 0.3rem; }
+  .status { margin-left: 0; }
+}
