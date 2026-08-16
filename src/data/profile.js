@@ -52,6 +52,14 @@ export const experience = [
 // Curated from github.com/Shivarora22 — the ones worth showing.
 export const projects = [
   {
+    name: "jigyasa",
+    lang: "JavaScript",
+    status: "live",
+    desc: "Multi-agent research agent built on LangGraph.js — search → summarize → decide loop that keeps re-querying until it has enough, then writes the report. Runs entirely on local models by default (Ollama), with Gemini as a drop-in swap. Express API hands runs to a RabbitMQ worker; Redis holds run state so the UI can track each node as it fires. Live, not just a repo.",
+    tags: ["LangGraph.js", "Node.js", "RabbitMQ", "Redis", "Ollama"],
+    url: "https://jigyasa-ashy.vercel.app/",
+  },
+  {
     name: "llm-inference-engine",
     lang: "Python",
     status: "resident in memory",
@@ -66,14 +74,6 @@ export const projects = [
     desc: "Fully-local AI document chat backend — Mistral 7B via Ollama, zero external API calls. Express.js REST API with TF-IDF document retrieval for context injection before every query. Model-agnostic: swap in any Ollama model. Paired with ChatterDocsUI on the frontend.",
     tags: ["Node.js", "Express", "Ollama", "Mistral 7B", "TF-IDF"],
     url: "https://github.com/Shivarora22/ChatterDocs",
-  },
-  {
-    name: "l4-loadBalancer",
-    lang: "JavaScript",
-    status: "balancing",
-    desc: "Layer-4 load balancer written in Node.js — raw TCP connection distribution across backend pools. Built to understand what nginx does before reaching for nginx.",
-    tags: ["Node.js", "TCP", "Networking"],
-    url: "https://github.com/Shivarora22/l4-loadBalancer",
   },
   {
     name: "fastAPI-langchain",
